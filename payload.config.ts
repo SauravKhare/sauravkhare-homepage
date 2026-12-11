@@ -5,6 +5,7 @@ import { buildConfig, SharpDependency } from "payload";
 import { resendAdapter } from '@payloadcms/email-resend';
 
 import { cloudinaryStorage } from "@/lib/storage/cloudinary";
+import * as Sentry from "@sentry/nextjs";
 
 import { Users } from "@/collections/Users";
 import { Media } from "@/collections/Media";
@@ -84,4 +85,20 @@ export default buildConfig({
       folder: 'homepage',
     }),
   ],
+  hooks: {
+    afterError: [
+      ({ error, collection }) => {
+        // Ignore routine 4xx auth/validation errors so they don't eat your quota
+        const status = (error as { status?: number })?.status
+        if (status && status < 500) return
+
+        Sentry.captureException(error, {
+          tags: {
+            source: 'payload',
+            collection: collection?.slug ?? 'global',
+          },
+        })
+      },
+    ],
+  },
 });
