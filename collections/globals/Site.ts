@@ -1,164 +1,109 @@
-import { revalidateTag } from "next/cache";
 import { GlobalConfig } from "payload";
 import { seoField } from "@/fields/SEO";
 import { socialPlatformField } from "@/fields/SocialPlatform";
 import { navLinkField } from "@/fields/NavLink";
+import { invalidateContent } from "@/lib/invalidate-content";
+import { isAuthenticated, publicRead } from "@/lib/access";
 
 export const Site: GlobalConfig = {
   slug: "site",
   label: "Site Settings",
+  admin: {
+    group: "Settings",
+    description:
+      "Identity, navigation and site-wide details used on every page.",
+  },
   access: {
-    read: () => true,
+    read: publicRead,
+    update: isAuthenticated,
+  },
+  hooks: {
+    afterChange: [
+      async () => {
+        invalidateContent();
+      },
+    ],
   },
   fields: [
     {
-      name: "brandName",
-      type: "text",
-      required: true,
-      defaultValue: "Saurav Khare",
-      label: "Brand Name",
-      hooks: {
-        afterChange: [
-          async () => {
-            revalidateTag("site", { expire: 0 });
-          },
-        ],
-      },
-    },
-    {
-      name: "brandLink",
-      type: "text",
-      defaultValue: "/",
-      label: "Brand / Home Link",
-      admin: {
-        description: "Where the header brand name points (e.g., / or #top). Defaults to home.",
-      },
-    },
-    {
-      name: "email",
-      type: "text",
-      required: true,
-      defaultValue: "hello@sauravkhare.com",
-      label: "Contact Email",
-      hooks: {
-        afterChange: [
-          async () => {
-            revalidateTag("site", { expire: 0 });
-          },
-        ],
-      },
-    },
-    {
-      name: "resume",
-      type: "upload",
-      relationTo: "documents",
-      label: "Résumé PDF",
-      hooks: {
-        afterChange: [
-          async () => {
-            revalidateTag("resume", { expire: 0 });
-          },
-        ],
-      },
-    },
-    seoField,
-    {
-      name: "socialPlatforms",
-      type: "array",
-      label: "Social Platforms",
-      hooks: {
-        afterChange: [
-          async () => {
-            revalidateTag("socials", { expire: 0 });
-          },
-        ],
-      },
-      fields: [...socialPlatformField],
-    },
-    {
-      name: "headerNavLinks",
-      type: "array",
-      label: "Header Navigation Links",
-      hooks: {
-        afterChange: [
-          async () => {
-            revalidateTag("site", { expire: 0 });
-          },
-        ],
-      },
-      fields: [...navLinkField],
-    },
-    {
-      name: "footerNavLinks",
-      type: "array",
-      label: "Footer Navigation Links",
-      hooks: {
-        afterChange: [
-          async () => {
-            revalidateTag("site", { expire: 0 });
-          },
-        ],
-      },
-      fields: [...navLinkField],
-    },
-    {
-      name: "sectionVisibility",
-      type: "group",
-      label: "Section Visibility",
-      fields: [
+      type: "tabs",
+      tabs: [
         {
-          name: "hero",
-          type: "checkbox",
-          label: "Hero",
-          defaultValue: true,
+          label: "Identity",
+          fields: [
+            {
+              name: "brandName",
+              type: "text",
+              required: true,
+              defaultValue: "Saurav Khare",
+              label: "Brand Name",
+            },
+            {
+              name: "brandLink",
+              type: "text",
+              defaultValue: "/",
+              label: "Brand / Home Link",
+              admin: {
+                description:
+                  "Where the header brand name points. Defaults to home.",
+              },
+            },
+            {
+              name: "email",
+              type: "text",
+              required: true,
+              defaultValue: "hello@sauravkhare.com",
+              label: "Contact Email",
+            },
+            {
+              name: "resume",
+              type: "upload",
+              relationTo: "documents",
+              label: "Résumé PDF",
+            },
+          ],
         },
         {
-          name: "now",
-          type: "checkbox",
-          label: "Now",
-          defaultValue: true,
+          label: "Navigation",
+          fields: [
+            {
+              name: "headerNavLinks",
+              type: "array",
+              label: "Header Navigation Links",
+              fields: [...navLinkField],
+            },
+            {
+              name: "footerNavLinks",
+              type: "array",
+              label: "Footer Navigation Links",
+              fields: [...navLinkField],
+            },
+          ],
         },
         {
-          name: "capabilities",
-          type: "checkbox",
-          label: "Capabilities",
-          defaultValue: true,
+          label: "Social & Footer",
+          fields: [
+            {
+              name: "socialPlatforms",
+              type: "array",
+              label: "Social Links",
+              fields: [...socialPlatformField],
+            },
+            {
+              name: "footerQuote",
+              type: "text",
+              label: "Footer Quote",
+              defaultValue: "PER ASPERA AD ASTRA",
+              admin: {
+                description:
+                  "Large decorative line at the bottom of every page.",
+              },
+            },
+          ],
         },
         {
-          name: "experience",
-          type: "checkbox",
-          label: "Experience",
-          defaultValue: true,
-        },
-        {
-          name: "showcase",
-          type: "checkbox",
-          label: "Showcase",
-          defaultValue: true,
-        },
-        {
-          name: "lastSeen",
-          type: "checkbox",
-          label: "Last Seen",
-          defaultValue: true,
-        },
-        {
-          name: "contact",
-          type: "checkbox",
-          label: "Contact",
-          defaultValue: true,
-        },
-        {
-          name: "archives",
-          type: "checkbox",
-          label: "Archives",
-          defaultValue: true,
-        },
-        {
-          name: "notes",
-          type: "checkbox",
-          label: "Notes",
-          defaultValue: true,
+          label: "SEO",
+          fields: [seoField],
         },
       ],
     },

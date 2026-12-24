@@ -1,10 +1,15 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
-import { BlocksFeature, CodeBlock, lexicalEditor } from "@payloadcms/richtext-lexical";
+import {
+  BlocksFeature,
+  CodeBlock,
+  lexicalEditor,
+} from "@payloadcms/richtext-lexical";
 import { TextColorFeature } from "@/fields/textColor/server";
 import { buildConfig, SharpDependency } from "payload";
-import { resendAdapter } from '@payloadcms/email-resend';
+import { resendAdapter } from "@payloadcms/email-resend";
 
 import { cloudinaryStorage } from "@/lib/storage/cloudinary";
+import { getPayloadEnv } from "@/lib/env";
 
 import { Users } from "@/collections/Users";
 import { Media } from "@/collections/Media";
@@ -12,20 +17,14 @@ import { Experiences } from "@/collections/Experiences";
 import { Technologies } from "@/collections/Technologies";
 import { Projects } from "@/collections/Projects";
 import { Documents } from "@/collections/Documents";
-import { Capabilities } from "@/collections/Capabilities";
 import { Posts } from "@/collections/Posts";
 
 import { Site } from "@/collections/globals/Site";
-import { Hero } from "@/collections/globals/Hero";
-import { Now } from "@/collections/globals/Now";
-import { ExperienceConfig } from "@/collections/globals/Experience";
-import { ShowcaseConfig } from "@/collections/globals/Showcase";
-import { CapabilitiesConfig } from "@/collections/globals/Capabilities";
-import { LastSeenConfig } from "@/collections/globals/LastSeen";
-import { Contact } from "@/collections/globals/Contact";
-import { FooterConfig } from "@/collections/globals/Footer";
+import { HomePage } from "@/collections/globals/HomePage";
+import { WritingPage } from "@/collections/globals/WritingPage";
 import { Archives } from "@/collections/globals/Archives";
-import { BlogConfig } from "@/collections/globals/BlogConfig";
+import { Resume } from "@/collections/globals/Resume";
+import { FeatureFlags } from "@/collections/globals/FeatureFlags";
 
 import { fileURLToPath } from "url";
 import path from "path";
@@ -33,6 +32,7 @@ import sharp from "sharp";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
+const env = getPayloadEnv();
 
 export default buildConfig({
   admin: {
@@ -41,8 +41,16 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  globals: [Site, Hero, Now, ExperienceConfig, ShowcaseConfig, CapabilitiesConfig, LastSeenConfig, Contact, FooterConfig, Archives, BlogConfig],
-  collections: [Users, Media, Documents, Experiences, Technologies, Projects, Capabilities, Posts],
+  globals: [HomePage, WritingPage, Archives, Resume, Site, FeatureFlags],
+  collections: [
+    Posts,
+    Projects,
+    Experiences,
+    Technologies,
+    Media,
+    Documents,
+    Users,
+  ],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
       ...defaultFeatures,
@@ -52,21 +60,28 @@ export default buildConfig({
       }),
     ],
   }),
-  secret: process.env.PAYLOAD_SECRET || "",
+  graphQL: {
+    disable: true,
+  },
+  secret: env.secret,
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URI || "",
+      connectionString: env.databaseUri,
     },
-    push: process.env.NODE_ENV === 'development',
+    push: false,
   }),
-  email: resendAdapter({
-    defaultFromAddress: 'hello@sauravkhare.com',
-    defaultFromName: 'Saurav',
-    apiKey: process.env.RESEND_API_KEY || '',
-  }),
+  ...(env.resendApiKey
+    ? {
+        email: resendAdapter({
+          defaultFromAddress: "hello@sauravkhare.com",
+          defaultFromName: "Saurav",
+          apiKey: env.resendApiKey,
+        }),
+      }
+    : {}),
   sharp: sharp as SharpDependency,
   plugins: [
     cloudinaryStorage({
@@ -76,12 +91,8 @@ export default buildConfig({
           disablePayloadAccessControl: true,
         },
       },
-      cloudConfig: {
-        cloud_name: process.env.CLOUDINARY_CLOUD_NAME || '',
-        api_key: process.env.CLOUDINARY_API_KEY || '',
-        api_secret: process.env.CLOUDINARY_API_SECRET || '',
-      },
-      folder: 'homepage',
+      cloudConfig: env.cloudinary,
+      folder: "homepage",
     }),
   ],
 });

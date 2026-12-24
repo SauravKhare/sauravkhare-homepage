@@ -1,16 +1,21 @@
-import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
+import { MigrateUpArgs, MigrateDownArgs, sql } from "@payloadcms/db-postgres";
 
-export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
-    // This tells the database: "It's okay if this column is empty now."
-    await db.execute(sql`
-    ALTER TABLE "siteglobal_header"
-    ALTER COLUMN "sub_heading" DROP NOT NULL;
-  `)
+export async function up({ db }: MigrateUpArgs): Promise<void> {
+  await db.execute(sql`
+    DO $$
+    BEGIN
+      IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public'
+          AND table_name = 'siteglobal_header'
+          AND column_name = 'sub_heading'
+      ) THEN
+        ALTER TABLE "siteglobal_header" ALTER COLUMN "sub_heading" DROP NOT NULL;
+      END IF;
+    END $$;
+  `);
 }
 
-export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
-    // Only use this if you are sure no rows have null values,
-    // otherwise this down migration will fail.
-    // Generally safe to leave empty or log a warning.
-    payload.logger.info('Skipping strict constraint restoration for safety')
+export async function down({ payload }: MigrateDownArgs): Promise<void> {
+  payload.logger.info("Skipping strict constraint restoration for safety");
 }

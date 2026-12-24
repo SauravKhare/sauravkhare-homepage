@@ -1,4 +1,3 @@
-import { revalidateTag } from "next/cache";
 import { Field } from "payload";
 
 export const seoField: Field = {
@@ -36,18 +35,13 @@ export const seoField: Field = {
       },
     },
     {
-      type: "row",
-      fields: [
-        {
-          name: "ogImage",
-          type: "upload",
-          relationTo: "media",
-          label: "Social Image",
-          admin: {
-            description: "1200x630px recommended",
-          },
-        },
-      ],
+      name: "ogImage",
+      type: "upload",
+      relationTo: "media",
+      label: "Social Image",
+      admin: {
+        description: "1200x630px recommended",
+      },
     },
     {
       type: "collapsible",
@@ -94,11 +88,4 @@ export const seoField: Field = {
       ],
     },
   ],
-  hooks: {
-    afterChange: [
-      async () => {
-        revalidateTag("globalSeo", { expire: 0 });
-      },
-    ],
-  }
 };

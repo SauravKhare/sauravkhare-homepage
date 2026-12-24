@@ -1,24 +1,44 @@
 import { CollectionConfig } from "payload";
-import { revalidateTag } from "next/cache";
+import { invalidateContent } from "@/lib/invalidate-content";
+import { isAuthenticated, publicRead } from "@/lib/access";
 
 export const Documents: CollectionConfig = {
   slug: "documents",
+  labels: {
+    singular: "Document",
+    plural: "Documents",
+  },
+  admin: {
+    group: "Media",
+    description: "Downloadable files such as the résumé PDF.",
+    useAsTitle: "Name",
+    defaultColumns: ["Name", "filename", "updatedAt"],
+  },
   upload: true,
   access: {
-    read: () => true,
-    create: ({ req: { user } }) => !!user,
-    update: ({ req: { user } }) => !!user,
-    delete: ({ req: { user } }) => !!user,
+    read: publicRead,
+    create: isAuthenticated,
+    update: isAuthenticated,
+    delete: isAuthenticated,
   },
   hooks: {
     afterChange: [
       async () => {
-        revalidateTag("documents", { expire: 0 });
-        revalidateTag("resume", { expire: 0 });
-      }
-    ]
+        invalidateContent();
+      },
+    ],
+    afterDelete: [
+      async () => {
+        invalidateContent();
+      },
+    ],
   },
   fields: [
-    { name: "Name", type: 'text', required: true },
+    {
+      name: "Name",
+      type: "text",
+      required: true,
+      label: "Document name",
+    },
   ],
 };

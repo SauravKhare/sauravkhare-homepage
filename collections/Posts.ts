@@ -1,5 +1,6 @@
-import { revalidateTag } from "next/cache";
 import { CollectionConfig } from "payload";
+import { invalidateContent } from "@/lib/invalidate-content";
+import { isAuthenticated, publishedOrAuthenticated } from "@/lib/access";
 import { seoField } from "@/fields/SEO";
 
 function slugify(value: string): string {
@@ -18,14 +19,17 @@ export const Posts: CollectionConfig = {
     plural: "Notes",
   },
   admin: {
+    group: "Content",
+    description:
+      "Long-form notes shown on the homepage, Writing page and note pages.",
     useAsTitle: "title",
     defaultColumns: ["title", "kind", "publishedDate", "pinned", "_status"],
   },
   access: {
-    read: () => true,
-    create: ({ req: { user } }) => !!user,
-    update: ({ req: { user } }) => !!user,
-    delete: ({ req: { user } }) => !!user,
+    read: publishedOrAuthenticated,
+    create: isAuthenticated,
+    update: isAuthenticated,
+    delete: isAuthenticated,
   },
   versions: {
     drafts: true,
@@ -41,7 +45,12 @@ export const Posts: CollectionConfig = {
     ],
     afterChange: [
       async () => {
-        revalidateTag("posts", { expire: 0 });
+        invalidateContent();
+      },
+    ],
+    afterDelete: [
+      async () => {
+        invalidateContent();
       },
     ],
   },
@@ -60,7 +69,8 @@ export const Posts: CollectionConfig = {
       index: true,
       label: "Slug",
       admin: {
-        description: "URL segment. Auto-generated from the title when left blank.",
+        description:
+          "URL segment. Auto-generated from the title when left blank.",
       },
     },
     {
@@ -69,30 +79,7 @@ export const Posts: CollectionConfig = {
       required: true,
       label: "Excerpt",
       admin: {
-        description: "Short summary shown on cards and in the archive list.",
-      },
-    },
-    {
-      name: "kind",
-      type: "select",
-      required: true,
-      defaultValue: "Essay",
-      label: "Kind",
-      admin: {
-        description: "Format label shown on the card (e.g., Essay, Notebook).",
-      },
-      options: [
-        { label: "Essay", value: "Essay" },
-        { label: "Notebook", value: "Notebook" },
-        { label: "Field note", value: "Field note" },
-      ],
-    },
-    {
-      name: "readTime",
-      type: "text",
-      label: "Read time",
-      admin: {
-        description: "e.g., '12 min read'. Leave blank to hide.",
+        description: "Short summary shown on cards and in the Writing list.",
       },
     },
     {
@@ -108,77 +95,80 @@ export const Posts: CollectionConfig = {
       },
     },
     {
-      name: "coverImage",
-      type: "upload",
-      relationTo: "media",
-      label: "Cover image",
-      admin: {
-        description: "Falls back to the default cover set in the Notes Section settings.",
-      },
-    },
-    {
-      name: "coverImageAlt",
-      type: "text",
-      label: "Cover image alt text",
-    },
-    {
       name: "pinned",
       type: "checkbox",
       label: "Pinned / featured",
       defaultValue: false,
       admin: {
         position: "sidebar",
-        description: "Feature this note at the top of the archive and homepage preview.",
+        description:
+          "Feature this note at the top of the Writing list and homepage preview.",
       },
     },
     {
-      name: "content",
-      type: "richText",
-      required: true,
-      label: "Body",
-    },
-    {
-      name: "readingNote",
-      type: "group",
-      label: "Reading note",
-      admin: {
-        description: "Optional aside shown beside the article. Hidden when the text is empty.",
-      },
-      fields: [
+      type: "tabs",
+      tabs: [
         {
-          name: "label",
-          type: "text",
-          label: "Label",
-          defaultValue: "Reading note",
+          label: "Body",
+          fields: [
+            {
+              name: "content",
+              type: "richText",
+              required: true,
+              label: "Body",
+            },
+          ],
         },
         {
-          name: "text",
-          type: "textarea",
-          label: "Text",
+          label: "Presentation",
+          fields: [
+            {
+              name: "kind",
+              type: "select",
+              required: true,
+              defaultValue: "Essay",
+              label: "Kind",
+              options: [
+                { label: "Essay", value: "Essay" },
+                { label: "Notebook", value: "Notebook" },
+                { label: "Field note", value: "Field note" },
+              ],
+            },
+            {
+              name: "readTime",
+              type: "text",
+              label: "Read time",
+              admin: {
+                description: "e.g., '12 min read'. Leave blank to hide.",
+              },
+            },
+          ],
+        },
+        {
+          label: "Media",
+          fields: [
+            {
+              name: "coverImage",
+              type: "upload",
+              relationTo: "media",
+              label: "Cover image",
+              admin: {
+                description:
+                  "Used as a fallback social image when no SEO image is set.",
+              },
+            },
+            {
+              name: "coverImageAlt",
+              type: "text",
+              label: "Cover image alt text",
+            },
+          ],
+        },
+        {
+          label: "SEO",
+          fields: [seoField],
         },
       ],
     },
-    {
-      name: "inThisNote",
-      type: "group",
-      label: "In this note",
-      admin: {
-        description: "Optional sticky aside shown on wide screens. Hidden when the text is empty.",
-      },
-      fields: [
-        {
-          name: "label",
-          type: "text",
-          label: "Label",
-          defaultValue: "In this note",
-        },
-        {
-          name: "text",
-          type: "textarea",
-          label: "Text",
-        },
-      ],
-    },
-    seoField,
   ],
 };

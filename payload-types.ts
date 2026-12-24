@@ -67,14 +67,13 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
-    media: Media;
-    documents: Document;
+    posts: Post;
+    projects: Project;
     experiences: Experience;
     technologies: Technology;
-    projects: Project;
-    capabilities: Capability;
-    posts: Post;
+    media: Media;
+    documents: Document;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,14 +81,13 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
-    documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
     experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
     technologies: TechnologiesSelect<false> | TechnologiesSelect<true>;
-    projects: ProjectsSelect<false> | ProjectsSelect<true>;
-    capabilities: CapabilitiesSelect<false> | CapabilitiesSelect<true>;
-    posts: PostsSelect<false> | PostsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -100,30 +98,20 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
-    site: Site;
-    hero: Hero;
-    now: Now;
-    experience: Experience1;
-    showcase: Showcase;
-    capabilitiesConfig: CapabilitiesConfig;
-    lastseen: Lastseen;
-    contact: Contact;
-    footerconfig: Footerconfig;
+    'home-page': HomePage;
+    'writing-page': WritingPage;
     archives: Archive;
-    blog: Blog;
+    resume: Resume;
+    site: Site;
+    'feature-flags': FeatureFlag;
   };
   globalsSelect: {
-    site: SiteSelect<false> | SiteSelect<true>;
-    hero: HeroSelect<false> | HeroSelect<true>;
-    now: NowSelect<false> | NowSelect<true>;
-    experience: ExperienceSelect<false> | ExperienceSelect<true>;
-    showcase: ShowcaseSelect<false> | ShowcaseSelect<true>;
-    capabilitiesConfig: CapabilitiesConfigSelect<false> | CapabilitiesConfigSelect<true>;
-    lastseen: LastseenSelect<false> | LastseenSelect<true>;
-    contact: ContactSelect<false> | ContactSelect<true>;
-    footerconfig: FooterconfigSelect<false> | FooterconfigSelect<true>;
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'writing-page': WritingPageSelect<false> | WritingPageSelect<true>;
     archives: ArchivesSelect<false> | ArchivesSelect<true>;
-    blog: BlogSelect<false> | BlogSelect<true>;
+    resume: ResumeSelect<false> | ResumeSelect<true>;
+    site: SiteSelect<false> | SiteSelect<true>;
+    'feature-flags': FeatureFlagsSelect<false> | FeatureFlagsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -154,143 +142,8 @@ export interface UserAuthOperations {
   };
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  _key?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "documents".
- */
-export interface Document {
-  id: number;
-  Name: string;
-  _key?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "experiences".
- */
-export interface Experience {
-  id: number;
-  companyName: string;
-  position: string;
-  startingDate: string;
-  endingDate?: string | null;
-  isCurrent?: boolean | null;
-  description?: string | null;
-  link?: string | null;
-  technologies?: (number | Technology)[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "technologies".
- */
-export interface Technology {
-  id: number;
-  technology: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects".
- */
-export interface Project {
-  id: number;
-  projectName: string;
-  description: string;
-  projectLink: string;
-  technologies?: (number | Technology)[] | null;
-  screenshot?: (number | null) | Media;
-  /**
-   * Lower numbers appear first. Set new projects to 1 to show them first.
-   */
-  order: number;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "capabilities".
- */
-export interface Capability {
-  id: number;
-  /**
-   * Short label above the title (e.g., 'Shape')
-   */
-  label: string;
-  /**
-   * Feature card title (e.g., 'UI & interaction')
-   */
-  title: string;
-  /**
-   * Short description of this capability
-   */
-  copy: string;
-  image: number | Media;
-  imageAlt: string;
-  /**
-   * Lower numbers appear first
-   */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
+ * Long-form notes shown on the homepage, Writing page and note pages.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
@@ -302,25 +155,12 @@ export interface Post {
    */
   slug: string;
   /**
-   * Short summary shown on cards and in the archive list.
+   * Short summary shown on cards and in the Writing list.
    */
   excerpt: string;
-  /**
-   * Format label shown on the card (e.g., Essay, Notebook).
-   */
-  kind: 'Essay' | 'Notebook' | 'Field note';
-  /**
-   * e.g., '12 min read'. Leave blank to hide.
-   */
-  readTime?: string | null;
   publishedDate: string;
   /**
-   * Falls back to the default cover set in the Notes Section settings.
-   */
-  coverImage?: (number | null) | Media;
-  coverImageAlt?: string | null;
-  /**
-   * Feature this note at the top of the archive and homepage preview.
+   * Feature this note at the top of the Writing list and homepage preview.
    */
   pinned?: boolean | null;
   content: {
@@ -338,20 +178,16 @@ export interface Post {
     };
     [k: string]: unknown;
   };
+  kind: 'Essay' | 'Notebook' | 'Field note';
   /**
-   * Optional aside shown beside the article. Hidden when the text is empty.
+   * e.g., '12 min read'. Leave blank to hide.
    */
-  readingNote?: {
-    label?: string | null;
-    text?: string | null;
-  };
+  readTime?: string | null;
   /**
-   * Optional sticky aside shown on wide screens. Hidden when the text is empty.
+   * Used as a fallback social image when no SEO image is set.
    */
-  inThisNote?: {
-    label?: string | null;
-    text?: string | null;
-  };
+  coverImage?: (number | null) | Media;
+  coverImageAlt?: string | null;
   seo?: {
     /**
      * Browser tab title and search engine title
@@ -381,6 +217,159 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Images used by archive screenshots and social sharing.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  _key?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Projects shown in the Selected Work list on the homepage.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: number;
+  projectName: string;
+  description: string;
+  projectLink: string;
+  /**
+   * Technologies used by this project.
+   */
+  technologies?: (number | Technology)[] | null;
+  screenshot?: (number | null) | Media;
+  /**
+   * Shown beside the project, e.g. 2025.
+   */
+  year?: string | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Skills shown grouped on the résumé page and linked to experience entries.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "technologies".
+ */
+export interface Technology {
+  id: number;
+  technology: string;
+  /**
+   * Groups this skill on the résumé page. Ungrouped skills appear under Tools.
+   */
+  group?: ('Languages' | 'Frameworks' | 'Styling' | 'Design' | 'Tooling' | 'Data') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Roles shown in the homepage Experience list and on the résumé page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experiences".
+ */
+export interface Experience {
+  id: number;
+  companyName: string;
+  position: string;
+  startingDate: string;
+  endingDate?: string | null;
+  isCurrent?: boolean | null;
+  /**
+   * Short summary shown beside the role on the homepage.
+   */
+  description?: string | null;
+  /**
+   * Shown on the résumé page, e.g. 'India · Remote'.
+   */
+  location?: string | null;
+  /**
+   * Optional company or role URL.
+   */
+  link?: string | null;
+  /**
+   * Bullet points for the résumé page. If left empty, the homepage summary is shown instead.
+   */
+  highlights?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown below this role on the résumé page.
+   */
+  technologies?: (number | Technology)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Downloadable files such as the résumé PDF.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  Name: string;
+  _key?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -405,16 +394,12 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'posts';
+        value: number | Post;
       } | null)
     | ({
-        relationTo: 'media';
-        value: number | Media;
-      } | null)
-    | ({
-        relationTo: 'documents';
-        value: number | Document;
+        relationTo: 'projects';
+        value: number | Project;
       } | null)
     | ({
         relationTo: 'experiences';
@@ -425,16 +410,16 @@ export interface PayloadLockedDocument {
         value: number | Technology;
       } | null)
     | ({
-        relationTo: 'projects';
-        value: number | Project;
+        relationTo: 'media';
+        value: number | Media;
       } | null)
     | ({
-        relationTo: 'capabilities';
-        value: number | Capability;
+        relationTo: 'documents';
+        value: number | Document;
       } | null)
     | ({
-        relationTo: 'posts';
-        value: number | Post;
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -480,25 +465,84 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "posts_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  excerpt?: T;
+  publishedDate?: T;
+  pinned?: T;
+  content?: T;
+  kind?: T;
+  readTime?: T;
+  coverImage?: T;
+  coverImageAlt?: T;
+  seo?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
+        title?: T;
+        description?: T;
+        keywords?: T;
+        ogImage?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterHandle?: T;
+        noIndex?: T;
+        noFollow?: T;
+        canonicalUrl?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  projectName?: T;
+  description?: T;
+  projectLink?: T;
+  technologies?: T;
+  screenshot?: T;
+  year?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experiences_select".
+ */
+export interface ExperiencesSelect<T extends boolean = true> {
+  companyName?: T;
+  position?: T;
+  startingDate?: T;
+  endingDate?: T;
+  isCurrent?: T;
+  description?: T;
+  location?: T;
+  link?: T;
+  highlights?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  technologies?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "technologies_select".
+ */
+export interface TechnologiesSelect<T extends boolean = true> {
+  technology?: T;
+  group?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -540,101 +584,25 @@ export interface DocumentsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "experiences_select".
+ * via the `definition` "users_select".
  */
-export interface ExperiencesSelect<T extends boolean = true> {
-  companyName?: T;
-  position?: T;
-  startingDate?: T;
-  endingDate?: T;
-  isCurrent?: T;
-  description?: T;
-  link?: T;
-  technologies?: T;
+export interface UsersSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "technologies_select".
- */
-export interface TechnologiesSelect<T extends boolean = true> {
-  technology?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects_select".
- */
-export interface ProjectsSelect<T extends boolean = true> {
-  projectName?: T;
-  description?: T;
-  projectLink?: T;
-  technologies?: T;
-  screenshot?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "capabilities_select".
- */
-export interface CapabilitiesSelect<T extends boolean = true> {
-  label?: T;
-  title?: T;
-  copy?: T;
-  image?: T;
-  imageAlt?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts_select".
- */
-export interface PostsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  excerpt?: T;
-  kind?: T;
-  readTime?: T;
-  publishedDate?: T;
-  coverImage?: T;
-  coverImageAlt?: T;
-  pinned?: T;
-  content?: T;
-  readingNote?:
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
     | T
     | {
-        label?: T;
-        text?: T;
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
       };
-  inThisNote?:
-    | T
-    | {
-        label?: T;
-        text?: T;
-      };
-  seo?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        keywords?: T;
-        ogImage?: T;
-        ogTitle?: T;
-        ogDescription?: T;
-        twitterHandle?: T;
-        noIndex?: T;
-        noFollow?: T;
-        canonicalUrl?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -677,6 +645,150 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Introduction, section headings and contact copy for the homepage.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page".
+ */
+export interface HomePage {
+  id: number;
+  /**
+   * Small line above your name, e.g. Frontend engineer.
+   */
+  eyebrow: string;
+  /**
+   * First paragraph is shown in the primary text tone.
+   */
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Shown below the introduction in a quieter tone.
+   */
+  introSecondary?: string | null;
+  availability?: string | null;
+  location?: string | null;
+  /**
+   * Used for the live local time.
+   */
+  timeZone?: string | null;
+  timeZoneLabel?: string | null;
+  workHeading?: string | null;
+  experienceHeading?: string | null;
+  writingHeading?: string | null;
+  contactHeading?: string | null;
+  fullResumeLabel?: string | null;
+  allWritingLabel?: string | null;
+  /**
+   * Paragraph shown above the email address.
+   */
+  contactBody?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Heading and introduction for the Writing index.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "writing-page".
+ */
+export interface WritingPage {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Used when a note has no cover image.
+   */
+  fallbackCover?: (number | null) | Media;
+  fallbackCoverAlt?: string | null;
+  /**
+   * Used for social sharing when a note has no social image.
+   */
+  ogImage?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Past versions of the site shown in the archive overlay.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "archives".
+ */
+export interface Archive {
+  id: number;
+  records?:
+    | {
+        index: string;
+        label: string;
+        year: string;
+        description: string;
+        url: string;
+        /**
+         * An above-the-fold capture of this version. It fills a 4:3 frame from the top. Leave empty to hide the preview.
+         */
+        screenshot?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Small text above the heading. Leave blank to use the default.
+   */
+  eyebrow?: string | null;
+  /**
+   * Main title. Leave blank to use the default.
+   */
+  heading?: string | null;
+  /**
+   * Body copy below the heading. Leave blank to hide.
+   */
+  description?: string | null;
+  /**
+   * Small note beside the list on wide screens. Leave blank to hide.
+   */
+  helperText?: string | null;
+  /**
+   * Small note at the bottom. Leave blank to hide.
+   */
+  footer?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Introduction and labels for the résumé page. Work history comes from Experiences.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resume".
+ */
+export interface Resume {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  skillsHeading?: string | null;
+  historyHeading?: string | null;
+  /**
+   * Shown only when a résumé PDF is uploaded in Site Settings.
+   */
+  pdfLabel?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Identity, navigation and site-wide details used on every page.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site".
  */
@@ -684,11 +796,47 @@ export interface Site {
   id: number;
   brandName: string;
   /**
-   * Where the header brand name points (e.g., / or #top). Defaults to home.
+   * Where the header brand name points. Defaults to home.
    */
   brandLink?: string | null;
   email: string;
   resume?: (number | null) | Document;
+  headerNavLinks?:
+    | {
+        label: string;
+        /**
+         * Internal anchor (#experience) or full URL (/resume)
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  footerNavLinks?:
+    | {
+        label: string;
+        /**
+         * Internal anchor (#experience) or full URL (/resume)
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  socialPlatforms?:
+    | {
+        name: string;
+        url: string;
+        icon: string;
+        /**
+         * Hex color code (e.g., #FF5733, #1DA1F2)
+         */
+        iconColor?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Large decorative line at the bottom of every page.
+   */
+  footerQuote?: string | null;
   seo?: {
     /**
      * Browser tab title and search engine title
@@ -713,623 +861,107 @@ export interface Site {
     noFollow?: boolean | null;
     canonicalUrl?: string | null;
   };
-  socialPlatforms?:
-    | {
-        name: string;
-        url: string;
-        icon: string;
-        /**
-         * Hex color code (e.g., #FF5733, #1DA1F2)
-         */
-        iconColor?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  headerNavLinks?:
-    | {
-        label: string;
-        /**
-         * Internal anchor (#experience) or full URL (/resume)
-         */
-        href: string;
-        id?: string | null;
-      }[]
-    | null;
-  footerNavLinks?:
-    | {
-        label: string;
-        /**
-         * Internal anchor (#experience) or full URL (/resume)
-         */
-        href: string;
-        id?: string | null;
-      }[]
-    | null;
-  sectionVisibility?: {
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Show or hide public sections without deleting their content.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "feature-flags".
+ */
+export interface FeatureFlag {
+  id: number;
+  homeSections?: {
     hero?: boolean | null;
-    now?: boolean | null;
-    capabilities?: boolean | null;
+    work?: boolean | null;
     experience?: boolean | null;
-    showcase?: boolean | null;
-    lastSeen?: boolean | null;
+    writing?: boolean | null;
     contact?: boolean | null;
-    archives?: boolean | null;
-    notes?: boolean | null;
+  };
+  siteFeatures?: {
+    archive?: boolean | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "hero".
+ * via the `definition` "home-page_select".
  */
-export interface Hero {
-  id: number;
-  /**
-   * Small text above heading (e.g., 'Frontend engineer / 5.6 years / India')
-   */
-  eyebrow: string;
-  /**
-   * Use inline styling for colored text segments (e.g., make 'Saurav.' primary-colored)
-   */
-  heading: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  subHeading?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  bio?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  cta?: {
-    text?: string | null;
-    /**
-     * Internal anchor (#work) or full URL (https://...)
-     */
-    href?: string | null;
-  };
-  heroImage: number | Media;
-  heroImageAlt: string;
-  /**
-   * Optional decorative image (e.g., abstract burst)
-   */
-  decorativeImage?: (number | null) | Media;
-  imagePosition?: ('right' | 'left') | null;
-  marqueeItems?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+export interface HomePageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  bio?: T;
+  introSecondary?: T;
+  availability?: T;
+  location?: T;
+  timeZone?: T;
+  timeZoneLabel?: T;
+  workHeading?: T;
+  experienceHeading?: T;
+  writingHeading?: T;
+  contactHeading?: T;
+  fullResumeLabel?: T;
+  allWritingLabel?: T;
+  contactBody?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "now".
+ * via the `definition` "writing-page_select".
  */
-export interface Now {
-  id: number;
-  /**
-   * e.g., 'Senior Experience Engineer'
-   */
-  companyDescription: string;
-  companyName: string;
-  companyLink: string;
-  /**
-   * Short paragraph below the role heading (e.g., 'Shipping product surfaces...')
-   */
-  description?: string | null;
-  disciplines?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+export interface WritingPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  fallbackCover?: T;
+  fallbackCoverAlt?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "experience".
+ * via the `definition` "archives_select".
  */
-export interface Experience1 {
-  id: number;
-  heading: {
-    /**
-     * Small text above the heading (e.g., 'Open channel')
-     */
-    label: string;
-    /**
-     * Main heading text. Use inline styling for colored text segments.
-     */
-    title: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    };
-    /**
-     * Optional description below the heading
-     */
-    subtitle?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-  };
-  cta?: {
-    text?: string | null;
-    /**
-     * Internal anchor (#work) or full URL (https://...)
-     */
-    href?: string | null;
-  };
-  /**
-   * Optional floating decorative image
-   */
-  decorativeImage?: (number | null) | Media;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "showcase".
- */
-export interface Showcase {
-  id: number;
-  heading: {
-    /**
-     * Small text above the heading (e.g., 'Open channel')
-     */
-    label: string;
-    /**
-     * Main heading text. Use inline styling for colored text segments.
-     */
-    title: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    };
-    /**
-     * Optional description below the heading
-     */
-    subtitle?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "capabilitiesConfig".
- */
-export interface CapabilitiesConfig {
-  id: number;
-  heading: {
-    /**
-     * Small text above the heading (e.g., 'Open channel')
-     */
-    label: string;
-    /**
-     * Main heading text. Use inline styling for colored text segments.
-     */
-    title: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    };
-    /**
-     * Optional description below the heading
-     */
-    subtitle?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "lastseen".
- */
-export interface Lastseen {
-  id: number;
-  heading: {
-    /**
-     * Small text above the heading (e.g., 'Open channel')
-     */
-    label: string;
-    /**
-     * Main heading text. Use inline styling for colored text segments.
-     */
-    title: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    };
-    /**
-     * Optional description below the heading
-     */
-    subtitle?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact".
- */
-export interface Contact {
-  id: number;
-  heading: {
-    /**
-     * Small text above the heading (e.g., 'Open channel')
-     */
-    label: string;
-    /**
-     * Main heading text. Use inline styling for colored text segments.
-     */
-    title: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    };
-    /**
-     * Optional description below the heading
-     */
-    subtitle?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-  };
-  /**
-   * Small text above email (e.g., 'Let's talk about the interesting version')
-   */
-  eyebrow: string;
-  cta?: {
-    text?: string | null;
-    /**
-     * Internal anchor (#work) or full URL (https://...)
-     */
-    href?: string | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footerconfig".
- */
-export interface Footerconfig {
-  id: number;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * e.g., 'Bengaluru · India'
-   */
-  copyright: string;
-  /**
-   * Large decorative text at bottom (e.g., 'PER ASPERA AD ASTRA')
-   */
-  decorativeText?: string | null;
-  cta?: {
-    text?: string | null;
-    /**
-     * Internal anchor (#work) or full URL (https://...)
-     */
-    href?: string | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "archives".
- */
-export interface Archive {
-  id: number;
-  /**
-   * Small text above the heading (e.g., 'Time capsule'). Leave blank to hide.
-   */
-  eyebrow?: string | null;
-  /**
-   * Main title (e.g., 'The Archive'). Leave blank to hide.
-   */
-  heading?: string | null;
-  /**
-   * Body copy below the heading. Leave blank to hide.
-   */
-  description?: string | null;
-  /**
-   * Small note at the bottom (e.g., 'Archived snapshots, hosted separately...'). Leave blank to hide.
-   */
-  footer?: string | null;
+export interface ArchivesSelect<T extends boolean = true> {
   records?:
+    | T
     | {
-        index: string;
-        label: string;
-        year: string;
-        description: string;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
+        index?: T;
+        label?: T;
+        year?: T;
+        description?: T;
+        url?: T;
+        screenshot?: T;
+        id?: T;
+      };
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  helperText?: T;
+  footer?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blog".
+ * via the `definition` "resume_select".
  */
-export interface Blog {
-  id: number;
-  heading: {
-    /**
-     * Small text above the heading (e.g., 'Open channel')
-     */
-    label: string;
-    /**
-     * Main heading text. Use inline styling for colored text segments.
-     */
-    title: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    };
-    /**
-     * Optional description below the heading
-     */
-    subtitle?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-  };
-  archive?: {
-    /**
-     * Small label above the archive heading.
-     */
-    eyebrow?: string | null;
-    /**
-     * Use inline styling for colored text segments.
-     */
-    heading?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-    /**
-     * Intro copy beside the archive heading.
-     */
-    description?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-    /**
-     * Small note below the description.
-     */
-    note?: string | null;
-    archiveEyebrow?: string | null;
-    archiveTitle?: string | null;
-  };
-  labels?: {
-    pinned?: string | null;
-    recent?: string | null;
-    readNote?: string | null;
-    openAll?: string | null;
-    enterNote?: string | null;
-    allNotes?: string | null;
-    backToNotes?: string | null;
-  };
-  images?: {
-    /**
-     * Used on cards and detail pages when a note has no cover image.
-     */
-    fallbackCover?: (number | null) | Media;
-    fallbackCoverAlt?: string | null;
-    /**
-     * Optional art shown behind the archive heading.
-     */
-    decorativeImage?: (number | null) | Media;
-    decorativeImageAlt?: string | null;
-    /**
-     * Used for social sharing when a note has no social image of its own.
-     */
-    ogImage?: (number | null) | Media;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
+export interface ResumeSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  skillsHeading?: T;
+  historyHeading?: T;
+  pdfLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1340,6 +972,30 @@ export interface SiteSelect<T extends boolean = true> {
   brandLink?: T;
   email?: T;
   resume?: T;
+  headerNavLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  footerNavLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  socialPlatforms?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        icon?: T;
+        iconColor?: T;
+        id?: T;
+      };
+  footerQuote?: T;
   seo?:
     | T
     | {
@@ -1354,275 +1010,28 @@ export interface SiteSelect<T extends boolean = true> {
         noFollow?: T;
         canonicalUrl?: T;
       };
-  socialPlatforms?:
-    | T
-    | {
-        name?: T;
-        url?: T;
-        icon?: T;
-        iconColor?: T;
-        id?: T;
-      };
-  headerNavLinks?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-        id?: T;
-      };
-  footerNavLinks?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-        id?: T;
-      };
-  sectionVisibility?:
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "feature-flags_select".
+ */
+export interface FeatureFlagsSelect<T extends boolean = true> {
+  homeSections?:
     | T
     | {
         hero?: T;
-        now?: T;
-        capabilities?: T;
+        work?: T;
         experience?: T;
-        showcase?: T;
-        lastSeen?: T;
+        writing?: T;
         contact?: T;
-        archives?: T;
-        notes?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "hero_select".
- */
-export interface HeroSelect<T extends boolean = true> {
-  eyebrow?: T;
-  heading?: T;
-  subHeading?:
+  siteFeatures?:
     | T
     | {
-        text?: T;
-        id?: T;
-      };
-  bio?: T;
-  cta?:
-    | T
-    | {
-        text?: T;
-        href?: T;
-      };
-  heroImage?: T;
-  heroImageAlt?: T;
-  decorativeImage?: T;
-  imagePosition?: T;
-  marqueeItems?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "now_select".
- */
-export interface NowSelect<T extends boolean = true> {
-  companyDescription?: T;
-  companyName?: T;
-  companyLink?: T;
-  description?: T;
-  disciplines?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "experience_select".
- */
-export interface ExperienceSelect<T extends boolean = true> {
-  heading?:
-    | T
-    | {
-        label?: T;
-        title?: T;
-        subtitle?: T;
-      };
-  cta?:
-    | T
-    | {
-        text?: T;
-        href?: T;
-      };
-  decorativeImage?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "showcase_select".
- */
-export interface ShowcaseSelect<T extends boolean = true> {
-  heading?:
-    | T
-    | {
-        label?: T;
-        title?: T;
-        subtitle?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "capabilitiesConfig_select".
- */
-export interface CapabilitiesConfigSelect<T extends boolean = true> {
-  heading?:
-    | T
-    | {
-        label?: T;
-        title?: T;
-        subtitle?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "lastseen_select".
- */
-export interface LastseenSelect<T extends boolean = true> {
-  heading?:
-    | T
-    | {
-        label?: T;
-        title?: T;
-        subtitle?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact_select".
- */
-export interface ContactSelect<T extends boolean = true> {
-  heading?:
-    | T
-    | {
-        label?: T;
-        title?: T;
-        subtitle?: T;
-      };
-  eyebrow?: T;
-  cta?:
-    | T
-    | {
-        text?: T;
-        href?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footerconfig_select".
- */
-export interface FooterconfigSelect<T extends boolean = true> {
-  description?: T;
-  copyright?: T;
-  decorativeText?: T;
-  cta?:
-    | T
-    | {
-        text?: T;
-        href?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "archives_select".
- */
-export interface ArchivesSelect<T extends boolean = true> {
-  eyebrow?: T;
-  heading?: T;
-  description?: T;
-  footer?: T;
-  records?:
-    | T
-    | {
-        index?: T;
-        label?: T;
-        year?: T;
-        description?: T;
-        url?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blog_select".
- */
-export interface BlogSelect<T extends boolean = true> {
-  heading?:
-    | T
-    | {
-        label?: T;
-        title?: T;
-        subtitle?: T;
-      };
-  archive?:
-    | T
-    | {
-        eyebrow?: T;
-        heading?: T;
-        description?: T;
-        note?: T;
-        archiveEyebrow?: T;
-        archiveTitle?: T;
-      };
-  labels?:
-    | T
-    | {
-        pinned?: T;
-        recent?: T;
-        readNote?: T;
-        openAll?: T;
-        enterNote?: T;
-        allNotes?: T;
-        backToNotes?: T;
-      };
-  images?:
-    | T
-    | {
-        fallbackCover?: T;
-        fallbackCoverAlt?: T;
-        decorativeImage?: T;
-        decorativeImageAlt?: T;
-        ogImage?: T;
+        archive?: T;
       };
   updatedAt?: T;
   createdAt?: T;
